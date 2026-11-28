@@ -4,7 +4,7 @@ import { common } from '@kit.AbilityKit';
 /**
  * 与 Android 版相同的思路：把 https://app.local/* 拦截到 rawfile。
  * 这样 Web 侧拿到的是一个真正的 https 安全源，IndexedDB 与 WebCrypto 才能工作
- * （直接用 $rawfile 加载会得到 resource:// 源，存储与加密都会失败）。
+ * （直接用 $rawfile 加载会得到 resource:// 源，存储与加密都可能失败）。
  */
 const HOST: string = 'app.local';
 const BASE: string = 'https://' + HOST + '/';
@@ -28,15 +28,11 @@ function mimeOf(path: string): string {
 struct Index {
   controller: webview.WebviewController = new webview.WebviewController();
 
-  private asset(path: string): Uint8Array {
-    const ctx = getContext(this) as common.UIAbilityContext;
-    return ctx.resourceManager.getRawFileContentSync('web/' + path);
-  }
-
-  private serve(path: string): webview.WebResourceResponse | null {
+  private serve(path: string): WebResourceResponse | null {
     try {
-      const data: Uint8Array = this.asset(path);
-      const res: webview.WebResourceResponse = new webview.WebResourceResponse();
+      const ctx = getContext(this) as common.UIAbilityContext;
+      const data: Uint8Array = ctx.resourceManager.getRawFileContentSync('web/' + path);
+      const res = new WebResourceResponse();
       res.setResponseCode(200);
       res.setResponseMimeType(mimeOf(path));
       res.setResponseEncoding('utf-8');
@@ -58,12 +54,12 @@ struct Index {
         .onlineImageAccess(true)
         .fileAccess(false)
         .mixedMode(MixedMode.None)
-        .onInterceptRequest((event) => {
+        .onInterceptRequest((event: OnInterceptRequestEvent) => {
           if (!event) {
             return null;
           }
           const url: string = event.request.getRequestUrl();
-          if (url.indexOf(BASE) !== 0) {
+          if (!url.startsWith(BASE)) {
             return null; // 瓦片等外部请求放行
           }
           let path: string = url.substring(BASE.length);
@@ -78,9 +74,6 @@ struct Index {
             return null;
           }
           return this.serve(path);
-        })
-        .onConsole((event) => {
-          return false;
         })
         .width('100%')
         .height('100%')
