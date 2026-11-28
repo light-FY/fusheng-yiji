@@ -1,0 +1,43 @@
+# 构建产物
+/build/
+/dist/
+*.idsig
+
+# 签名材料 —— 绝不提交
+/keystore/
+
+# 本地测试脚手架
+/preview/site/
+/preview/edge-profile*/
+/preview/*.png
+!/preview/icon-512.png
+!/preview/icon-1024.png
+/.emu/
+/tools/fontwork/
+/tools/testenv/
+
+# 平台工程里的 Web 副本（由 tools/sync-web.* 生成，勿提交）
+/platforms/harmony/entry/src/main/resources/rawfile/web/
+/platforms/ios/Resources/web/
+
+# HarmonyOS 构建产物
+platforms/harmony/**/build/
+platforms/harmony/**/.hvigor/
+platforms/harmony/**/.cxx/
+platforms/harmony/**/oh_modules/
+platforms/harmony/local.properties
+platforms/harmony/.idea/
+
+# iOS 构建产物
+platforms/ios/build/
+platforms/ios/Payload/
+platforms/ios/*.ipa
+platforms/ios/*.xcodeproj/
+platforms/ios/*.xcworkspace/
+platforms/ios/DerivedData/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

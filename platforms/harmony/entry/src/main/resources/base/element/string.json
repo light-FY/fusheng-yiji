@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "浮生一记 · 本地日记"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "浮生一记"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "浮生一记"
+    },
+    {
+      "name": "reason_location",
+      "value": "写日记时用于标记地点，仅保存在本机"
+    }
+  ]
+}

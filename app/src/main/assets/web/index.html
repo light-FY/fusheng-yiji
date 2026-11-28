@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F1E7">
+<title>浮生一记</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div id="app">
+  <main>
+
+    <!-- ============ 时间线 ============ -->
+    <section class="view active" id="view-timeline">
+      <div class="hd">
+        <div>
+          <div class="hd-title"><span class="seal">记</span>浮生一记</div>
+          <div class="hd-sub" id="tl-sub">—</div>
+        </div>
+        <div class="hd-act">
+          <button class="icon-btn" id="btn-filter" title="按时间筛选">
+            <svg viewBox="0 0 24 24"><path d="M3.4 5.2h17.2l-6.7 8v5.6l-3.8 2.3v-7.9L3.4 5.2Z"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-today" title="回到今天">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="scroll" id="tl-scroll"></div>
+      <button class="fab" id="fab-write" aria-label="写一记">
+        <svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg>
+      </button>
+    </section>
+
+    <!-- ============ 地图 ============ -->
+    <section class="view" id="view-map">
+      <div id="map-wrap">
+        <div id="map-tiles"></div>
+        <div id="map-markers"></div>
+        <div id="map-me"></div>
+
+        <div class="map-top">
+          <div class="map-pill" id="map-stat">—</div>
+        </div>
+
+        <div class="map-ctrl">
+          <button id="btn-locate" title="定位到我">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/></svg>
+          </button>
+          <button id="btn-layers" title="地图与显示">
+            <svg viewBox="0 0 24 24"><path d="M12 3.5 3.8 8 12 12.5 20.2 8 12 3.5Z"/><path d="M3.8 12.5 12 17l8.2-4.5"/><path d="M3.8 16.6 12 21.1l8.2-4.5"/></svg>
+          </button>
+        </div>
+
+        <div class="map-sheet" id="map-sheet">
+          <div class="sheet-grip"></div>
+          <div class="sheet-hd">
+            <h3 id="ms-title">—</h3>
+            <p id="ms-sub">—</p>
+          </div>
+          <div class="sheet-list" id="ms-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 地点 ============ -->
+    <section class="view" id="view-places">
+      <div class="hd">
+        <div>
+          <div class="hd-title">所历之处</div>
+          <div class="hd-sub" id="pl-sub">—</div>
+        </div>
+      </div>
+      <div class="scroll" id="pl-scroll"></div>
+    </section>
+
+    <!-- ============ 我的 ============ -->
+    <section class="view" id="view-me">
+      <div class="hd">
+        <div>
+          <div class="hd-title">我的</div>
+          <div class="hd-sub" id="me-sub">—</div>
+        </div>
+      </div>
+      <div class="scroll" id="me-scroll"></div>
+    </section>
+
+  </main>
+
+  <nav id="tabbar">
+    <button class="tab on" data-tab="timeline">
+      <svg viewBox="0 0 24 24"><path d="M6.5 5.5h13M6.5 12h13M6.5 18.5h13"/><circle cx="3.6" cy="5.5" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="3.6" cy="18.5" r="1.1"/></svg>
+      <span>时间线</span>
+    </button>
+    <button class="tab" data-tab="map">
+      <svg viewBox="0 0 24 24"><path d="M3.5 6.2 9 3.9v14.2L3.5 20.4V6.2Z"/><path d="M9 18.1l6-2.3V1.6L9 3.9"/><path d="M15 15.8l5.5 2.3V3.9L15 1.6"/></svg>
+      <span>地图</span>
+    </button>
+    <button class="tab" data-tab="places">
+      <svg viewBox="0 0 24 24"><path d="M12 21s6.4-5.9 6.4-10.3A6.4 6.4 0 0 0 12 4.3a6.4 6.4 0 0 0-6.4 6.4C5.6 15.1 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+      <span>地点</span>
+    </button>
+    <button class="tab" data-tab="me">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20.3c.9-3.8 3.7-5.7 7.1-5.7s6.2 1.9 7.1 5.7"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ================= 写作 ================= -->
+<div class="modal" id="compose">
+  <div class="modal-bg" data-close="compose"></div>
+  <div class="sheet">
+    <div class="sheet-bar">
+      <button class="txt-btn" id="c-cancel">取消</button>
+      <div class="t" id="c-when">—</div>
+      <button class="txt-btn zhu" id="c-save">存下</button>
+    </div>
+    <div class="sheet-body">
+      <textarea id="c-text" placeholder="今日……" spellcheck="false"></textarea>
+      <div class="imgs" id="c-imgs"></div>
+    </div>
+    <div class="write-tools">
+      <button class="tool" id="c-mood">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2c.9 1.2 2 1.8 3.4 1.8s2.5-.6 3.4-1.8"/><circle cx="9.4" cy="9.8" r=".7" fill="currentColor" stroke="none"/><circle cx="14.6" cy="9.8" r=".7" fill="currentColor" stroke="none"/></svg>
+        <span id="c-mood-t">无所名</span>
+      </button>
+      <button class="tool" id="c-weather">
+        <span class="tool-ico" id="c-weather-ico"></span>
+        <span id="c-weather-t">天气</span>
+      </button>
+      <button class="tool" id="c-place">
+        <svg viewBox="0 0 24 24"><path d="M12 21s6.4-5.9 6.4-10.3A6.4 6.4 0 0 0 12 4.3a6.4 6.4 0 0 0-6.4 6.4C5.6 15.1 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+        <span id="c-place-t">此地</span>
+      </button>
+      <button class="tool" id="c-photo">
+        <svg viewBox="0 0 24 24"><rect x="3.6" y="5.4" width="16.8" height="13.2" rx="1.6"/><circle cx="9" cy="10.2" r="1.5"/><path d="M4.4 16.4l4.3-3.6 3.2 2.6 2.7-2.2 4.8 3.6"/></svg>
+        <span>照片</span>
+      </button>
+      <span class="grow"></span>
+      <span id="c-count" class="c-count">0</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 阅读 ================= -->
+<div class="modal" id="read">
+  <div class="modal-bg" data-close="read"></div>
+  <div class="sheet">
+    <div class="sheet-bar">
+      <button class="txt-btn" id="r-back">返回</button>
+      <div class="t" id="r-when">—</div>
+      <button class="txt-btn" id="r-edit">修改</button>
+    </div>
+    <div class="read-body" id="r-body"></div>
+  </div>
+</div>
+
+<!-- ================= 地点选择 ================= -->
+<div class="modal" id="picker">
+  <div class="modal-bg" data-close="picker"></div>
+  <div class="sheet">
+    <div class="sheet-bar">
+      <button class="txt-btn" id="p-cancel">取消</button>
+      <div class="t">标记地点</div>
+      <button class="txt-btn zhu" id="p-ok">用此点</button>
+    </div>
+    <div class="pick-wrap">
+      <div id="pick-map">
+        <div id="pick-tiles"></div>
+        <div id="pick-markers"></div>
+        <div id="pick-me"></div>
+      </div>
+      <div class="crosshair on"><i></i></div>
+      <div class="pick-ctrl">
+        <button id="p-locate">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pick-form">
+      <input type="text" id="p-name" placeholder="这地方叫什么？（可留空）" maxlength="40">
+      <div class="pick-hint" id="p-hint">拖动地图，把十字对准地点</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 按时间筛选 ================= -->
+<div class="modal" id="filter">
+  <div class="modal-bg" data-close="filter"></div>
+  <div class="sheet small">
+    <div class="sheet-bar">
+      <button class="txt-btn" data-close="filter">关闭</button>
+      <div class="t">按时间看</div>
+      <span class="bar-spacer"></span>
+    </div>
+    <div class="filter-body" id="f-body"></div>
+  </div>
+</div>
+
+<!-- ================= 情绪条 ================= -->
+<div class="mood-bar" id="mood-bar">
+  <div class="mood-grid" id="mood-grid"></div>
+</div>
+
+<div class="mood-bar" id="weather-bar">
+  <div class="mood-grid" id="weather-grid"></div>
+</div>
+
+<!-- ================= 通用 ================= -->
+<div class="mask" id="dlg">
+  <div class="dialog" id="dlg-box"></div>
+</div>
+
+<div class="progress" id="progress">
+  <div class="bar"><i id="progress-bar"></i></div>
+  <span id="progress-t">处理中</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
