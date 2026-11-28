@@ -1,4 +1,4 @@
-﻿# 构建产物
+# 构建产物
 /build/
 /dist/
 *.idsig
@@ -7,9 +7,7 @@
 /keystore/
 
 # 本地测试脚手架
-/preview/site/
-/preview/edge-profile*/
-/preview/*.png
+/preview/*
 !/preview/icon-512.png
 !/preview/icon-1024.png
 /.emu/
