@@ -18,15 +18,22 @@
 界面与业务逻辑只有一份：`app/src/main/assets/web/`（原生 HTML/CSS/JS）。
 各平台只是壳，负责三件事——给 Web 一个安全源、把系统能力桥给它、打包。
 
-| 平台 | 状态 | 说明 |
+| 平台 | 状态 | 产物 |
 |---|---|---|
-| Android | ✅ 已构建可安装 | `dist/fusheng-yiji-1.0.6.apk`，签名由本地 keystore 完成 |
-| HarmonyOS | ⚠️ 工程就绪，未编译 | `platforms/harmony/`，DevEco 打开即可构 unsigned HAP |
-| iOS | ⚠️ 工程就绪，未编译 | `platforms/ios/`，需 macOS + Xcode，产物为 unsigned IPA |
+| Android | ✅ 可安装（已签名） | `fusheng-yiji-1.0.6.apk` · 4.60 MB |
+| HarmonyOS | ✅ 已构建（未签名） | `fusheng-yiji-1.0.6-unsigned.hap` · 4.75 MB |
+| iOS | ✅ 已构建（未签名） | `fusheng-yiji-1.0.6-unsigned.ipa` · 4.55 MB · arm64 |
 
-为什么 HAP / IPA 没有现成二进制：HAP 需要 DevEco 的 HarmonyOS SDK（首次需登录华为账号下载），
-IPA 需要 macOS + Xcode 产出的 arm64 可执行文件——两者都无法在当前这台 Windows 构建机上完成。
-工程本身是完整的，在你自己的机器上一条命令即可出包，细节见各目录下的 README。
+三个包都挂在 [Release](https://github.com/light-FY/fusheng-yiji/releases/tag/v1.0.6)。
+
+- **HAP** 用 HarmonyOS command-line-tools 5.0.5.200 + SDK 5.0.1(13) + JDK 17 本地编译，
+  `hvigorw assembleHap --mode module -p product=default -p buildMode=debug`，未配置签名时 hvigor 自动跳过签名。
+- **IPA** 由 GitHub Actions 的 `macos-15` runner 构建（`CODE_SIGNING_ALLOWED=NO`），
+  workflow 在 `.github/workflows/ios-unsigned.yml`，工程由 XcodeGen 生成。
+
+**未签名**意味着：HAP 要在 DevEco 里用华为账号签名后才能 `hdc install`；
+IPA 要用 Sideloadly / AltStore 拿自己的 Apple ID 重签（免费账号 7 天有效）。
+
 
 改完 Web 代码后，同步到两个平台工程：
 

@@ -55,8 +55,10 @@ bash tools/sync-web.sh            # macOS / Linux
 
 ## 已知未验证 / 限制
 
-- 本工程**从未编译过**（构建机是 Windows，没有 Xcode）。Swift 代码按常规写法编写，
-  首次编译可能需要小修。
+- ✅ **已由 GitHub Actions 的 `macos-15` runner 实际构建通过**，产物为
+  `fusheng-yiji-1.0.6-unsigned.ipa`（4.55 MB，`Payload/FushengYiji.app/FushengYiji`
+  为 162 KB arm64 Mach-O）。workflow 见 `.github/workflows/ios-unsigned.yml`。
+- 本机是 Windows，无法本地复现；如需重新出包，在 Actions 里手动运行 **Build unsigned iOS IPA**。
 - **导出/导入在 iOS 上目前走 Web 兜底**：`window.Android` 不存在，导出优先调用
   `navigator.share` 分享面板（可存到「文件」），失败才退回 `<a download>`；
   导入用 `<input type=file>`，可用。

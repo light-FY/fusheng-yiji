@@ -43,9 +43,10 @@ pwsh -File tools/sync-web.ps1
 
 ## 已知未验证
 
-- 本工程**没有在本机构建过**（SDK 未安装，`hvigor` 与 `ohpm` 均缺失），首次编译可能需要微调。
-- ArkWeb 的 `onInterceptRequest` 返回 `WebResourceResponse` 的写法按官方示例编写，未实机验证。
-- 定位：`geolocationAccess(true)` 已开，但 Web 侧 `navigator.geolocation` 在 ArkWeb 下需要系统授权，
-  未实机验证。
-- 导出/导入：HarmonyOS 下 `window.Android` 不存在，会走 Web 兜底（分享面板 / 文件选择器），
-  未实机验证。
+- ✅ **已在本机构建通过**（command-line-tools 5.0.5.200 + SDK 5.0.1(13) + JDK 17），
+  产物 `entry/build/default/outputs/default/entry-default-unsigned.hap`，约 4.75 MB，
+  含 `module.json`、`ets/modules.abc`、106 个 rawfile。
+- `onInterceptRequest` 的写法已通过 ArkTS 编译（`WebResourceResponse` 是全局类，不在 `webview` 命名空间）；
+  但**网页是否真的通过 `https://app.local` 加载、IndexedDB 是否持久化**仍需真机确认。
+- 定位：`geolocationAccess(true)` 已开，`navigator.geolocation` 在 ArkWeb 下需系统授权，未实机验证。
+- 导出/导入：HarmonyOS 下没有 `window.Android`，走 Web 兜底（分享面板 / 文件选择器），未实机验证。
